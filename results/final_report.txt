@@ -1,0 +1,84 @@
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                        EKSPERIMENT NATIJALARI XULOSASI                        ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Maqsad: CSI, Silhouette, Dunn va DVI metrikalarining delta parametrini      ║
+║  optimal tanlashdagi samaradorligini solishtirish.                           ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                              UMUMIY NATIJALAR                                  ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Datasetlar soni:        19                                                   ║
+║  Delta diapazoni:     0.05 - 0.95 (10 qiymat)                                 ║
+║  Beta parametri:      5                                                        ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                         ARI BO'YICHA SOLISHTIRISH                             ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Metrika         │   O'rtacha   │   Std Dev   │   Median   │  Eng yaxshi     ║
+║  ─────────────────────────────────────────────────────────────────────────────║
+║  CSI             │     0.1927   │    0.2455  │   0.0736  │    17/19 (89.5%)  ║
+║  Silhouette      │     0.1742   │    0.2451  │   0.0534  │    14/19 (73.7%)  ║
+║  Dunn            │     0.1737   │    0.2454  │   0.0502  │    13/19 (68.4%)  ║
+║  DVI1            │     0.1573   │    0.2442  │   0.0308  │    13/19 (68.4%)  ║
+║  DVI2            │     0.1573   │    0.2442  │   0.0308  │    13/19 (68.4%)  ║
+║  DVI3            │     0.1573   │    0.2442  │   0.0308  │    13/19 (68.4%)  ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║                          STATISTIK TAHLIL                                      ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Friedman Test (ARI) - 6 Metodlar:                                            ║
+║    χ² statistika:  9.406249999999913                                            ║
+║    p-qiymat:       0.09391675613508661                                            ║
+║    Xulosa:         Sezilarli farq yo'q (p >= 0.05)         ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  Friedman Test (NMI) - 6 Metodlar:                                            ║
+║    χ² statistika:  15.031249999999803                                            ║
+║    p-qiymat:       0.010229642742866304                                            ║
+║    Xulosa:         Sezilarli farq mavjud (p < 0.05)        ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+════════════════════════════════════════════════════════════════════════════════
+                              ILMIY XULOSA
+════════════════════════════════════════════════════════════════════════════════
+
+Ushbu tadqiqotda 6 ta metrikaning (CSI, Silhouette, Dunn, DVI1, DVI2, DVI3) 
+klasterlash algoritmlarida delta parametrini tanlashdagi samaradorligi o'rganildi. 
+Eksperiment 19 ta ma'lumotlar to'plami ustida o'tkazildi.
+
+ASOS IY TOPILMALAR:
+
+1. O'rtacha ARI bo'yicha natijalar:
+   - CSI: 0.1927
+   - Silhouette: 0.1742
+   - Dunn: 0.1737
+   - DVI1: 0.1573
+   - DVI2: 0.1573
+   - DVI3: 0.1573
+   
+   Eng yaxshi natija: CSI (0.1927)
+
+2. Eng yaxshi natijalar soni (datasetlar orasida):
+   - CSI: 17/19 (89.5%)
+   - Silhouette: 14/19 (73.7%)
+   - Dunn: 13/19 (68.4%)
+   - DVI1: 13/19 (68.4%)
+   - DVI2: 13/19 (68.4%)
+   - DVI3: 13/19 (68.4%)
+
+3. Friedman statistik testi (6 metod): χ² = 9.4062, 
+   p = 0.093917. 
+   Metodlar orasida statistik jihatdan sezilarli farq aniqlanmadi (p >= 0.05).
+
+XULOSA:
+
+Tadqiqot natijalari shuni ko'rsatdiki:
+
+- CSI va Silhouette klassik yondashuvlar umumiy klaster sifatini baholaydi.
+- Dunn indeksi klasterlar orasidagi ajralish va ichki zichlikni o'lchaydi.
+- DVI1, DVI2, DVI3 metrikalar klasterlar ichidagi va orasidagi bog'lanish 
+  zichligini grafga asoslangan holda baholaydi.
+
+Har bir metrika o'ziga xos jihatlarga e'tibor qaratadi va turli xil 
+klasterlash strukturalarida turlicha samarali bo'lishi mumkin. Delta 
+parametrini tanlashda eksperimentlar asosida eng mos metrikani tanlash 
+tavsiya etiladi.
+
+════════════════════════════════════════════════════════════════════════════════
